@@ -1,0 +1,15 @@
+site_name: kalman-guide
+site_url: https://Seba-san.github.io/kalman-guide/
+
+theme:
+  name: material
+  palette:
+    scheme: slate 
+
+markdown_extensions:
+  - pymdownx.arithmatex:
+      generic: true
+
+extra_javascript:
+  - javascripts/mathjax.js
+  - https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.js
