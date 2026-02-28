@@ -1,0 +1,495 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://Seba-san.github.io/kalman-guide/Kalman_filter_v2_en/">
+      
+      
+        <link rel="prev" href="..">
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.3">
+    
+    
+      
+        <title>Kalman filter v2 en - kalman-guide</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.484c7ddc.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#introduction" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="kalman-guide" class="md-header__button md-logo" aria-label="kalman-guide" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            kalman-guide
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Kalman filter v2 en
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="kalman-guide" class="md-nav__button md-logo" aria-label="kalman-guide" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    kalman-guide
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kalman filter v2 en
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Kalman filter v2 en
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#pendulum-example" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pendulum Example
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#one-dimensional-1d-robot-example" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        One-dimensional (1D) Robot Example
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#pendulum-example" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pendulum Example
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#one-dimensional-1d-robot-example" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        One-dimensional (1D) Robot Example
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<p>This is an introduction to the Kalman filter. The main objective of this text is to provide context for roboticists to understand, modify, design, and implement a Kalman filter. Additionally, it will serve as a foundation for future explanations covering the <strong>Extended Kalman Filter</strong>, the <strong>Unscented Kalman Filter</strong>, the <strong>Iterated Extended Kalman Filter</strong>, and the <strong>Invariant Extended Kalman Filter</strong>. To begin, we will present a brief introduction using a set of practical examples. We tried to keep the mathematical notation as friendly as possible, sacrificing some rigor in favor of clarity.</p>
+<h1 id="introduction">Introduction</h1>
+<p>When performing a physical experiment, we know that there are measurement errors and uncertainties. These prevent us from validating a physical law with a single measurement. An alternative to deal with these uncertainties is to take multiple measurements of the variables of interest and then calculate an average.</p>
+<h2 id="pendulum-example">Pendulum Example</h2>
+<p>Suppose we want to estimate the value of gravity by measuring the oscillation time of a pendulum. For this, we model the physics involved and arrive at the following expression:</p>
+<div class="arithmatex">\[
+T=2\pi\sqrt{\frac{L}{g}} \rightarrow g=\frac{4\pi^2 L}{T^2},
+\]</div>
+<p>where <span class="arithmatex">\(L\)</span> is the length of the string and <span class="arithmatex">\(T\)</span> is the time the pendulum takes to complete one cycle (back and forth). If we measure the period only once with a manual stopwatch, the human reaction error will introduce a large uncertainty in the final calculation of <span class="arithmatex">\(g\)</span>. To minimize this error, the standard solution is to take multiple measurements of <span class="arithmatex">\(T\)</span>, sum all the values, and divide them by the total number of measurements. This statistical average is highly effective when the value we want to estimate is constant. At the same time, there are other effects to consider, such as the length of the string, numerical errors for very small values of <span class="arithmatex">\(T\)</span>, and ensuring that the modeling hypotheses are met when performing the experiment.</p>
+<h2 id="one-dimensional-1d-robot-example">One-dimensional (1D) Robot Example</h2>
+<p>Suppose we have a robot that moves along a straight line. To move it, we give it velocity commands <span class="arithmatex">\(v\)</span>. This velocity can be positive for movement in one direction, or negative for the opposite direction. The physics involved in this example is as follows:</p>
+<div class="arithmatex">\[
+x_{k+1|k}=x_{k|k}+\Delta t \cdot v_k \quad  \quad (1)
+\]</div>
+<p>Where <span class="arithmatex">\(x_{k|k}\)</span> represents the estimated position of the robot at the current time step <span class="arithmatex">\(k\)</span>, <span class="arithmatex">\(x_{k+1|k}\)</span> is the prediction of the position at time step <span class="arithmatex">\(k+1\)</span> using information from time <span class="arithmatex">\(k\)</span>, <span class="arithmatex">\(v_k\)</span> is the constant velocity applied during that period, and <span class="arithmatex">\(\Delta t\)</span> is the time elapsed between <span class="arithmatex">\(k\)</span> and <span class="arithmatex">\(k+1\)</span>. This equation allows us to <em>calculate</em> or <em>estimate</em> the robot's position starting from an initial condition <span class="arithmatex">\(x_0\)</span>, the value of <span class="arithmatex">\(\Delta t\)</span>, and all the executed velocity values <span class="arithmatex">\(v_0,v_1,\ldots,v_{N}\)</span>.</p>
+<p>However, just like the human reaction error in the pendulum, in the real world, the robot's actuators are not perfect. If we command a velocity <span class="arithmatex">\(v\)</span> of <span class="arithmatex">\(1.0\,m/s\)</span>, the robot might move at <span class="arithmatex">\(0.98\,m/s\)</span> due to friction with the ground, wheel slippage, changes in the wheel radius, battery power fluctuations, or external disturbances on the robot's position, such as wind. Since the equation calculates the current position based on the previous position, any small error or disturbance in the velocity will accumulate and integrate with each cycle. As time passes, the position calculated by our mathematical model will inevitably drift away from the vehicle's real position in physical space.</p>
+<p>One way to correct this difference is to use a sensor that gives us extra information. This could be a speedometer, a wheel <em>encoder</em>, or a laser sensor that measures the distance between the robot and an object. With this, we could perform a <em>measurement</em> and <em>correct</em> the estimated position of the robot. Let's assume we have an <em>encoder</em> on the robot, such that the equation relating the robot's position to the measured value <span class="arithmatex">\(z_k\)</span> is:</p>
+<div class="arithmatex">\[
+z_{k} = \frac{1}{R}x_{k} \quad  \quad (2)
+\]</div>
+<p>where <span class="arithmatex">\(R\)</span> is the radius of the robot's wheels and <span class="arithmatex">\(z_k\)</span> is the angular position of the wheels measured in radians. In this way, we can compare the measured value <span class="arithmatex">\(z_{k+1}\)</span> with the value the sensor would have if it were at the estimated position, that is <span class="arithmatex">\(\hat{z}_{k+1}=\frac{1}{R}x_{k+1|k}\)</span>.</p>
+<p>For this educational example, we are going to estimate the state from the inverse measurement, resulting in <span class="arithmatex">\(\hat{x}_{meas, k+1} = R \cdot z_{k+1}\)</span>. Then, to have a better estimation of the robot's position, we can calculate an average between the model estimation (prediction) and the estimation using the sensor data:</p>
+<div class="arithmatex">\[
+x_{k+1|k+1}=\frac{1}{2}\left(x_{k+1|k}+\hat{x}_{meas, k+1}\right)
+\]</div>
+<p>However, what happens if the estimated state from the measurement <span class="arithmatex">\(\hat{x}_{meas, k+1}\)</span> has less error than the one obtained using Eq. (1)? This means our new estimation <span class="arithmatex">\(x_{k+1|k+1}\)</span> can be improved by giving more weight to the measurement. To obtain the value of <span class="arithmatex">\(x_{k+1|k+1}\)</span> with the lowest possible error, we must perform a weighted average. That is, we must assign a weight factor to each value depending on how much confidence we have in its respective source of information. This can be expressed using a parameter <span class="arithmatex">\(K\)</span>:</p>
+<div class="arithmatex">\[
+x_{k+1|k+1} = (1 - K) x_{k+1|k} + K \hat{x}_{meas, k+1}
+\]</div>
+<p>Rearranging the terms, we obtain the following expression (classic correction form):</p>
+<div class="arithmatex">\[
+x_{k+1|k+1} = x_{k+1|k} + K (\hat{x}_{meas, k+1} - x_{k+1|k})
+\]</div>
+<p>To determine the exact and optimal value of <span class="arithmatex">\(K\)</span> so that the uncertainty in the estimated state is minimal, it is necessary to know the average of the squared errors committed when estimating the position using Eq. (1) and, on the other hand, the same parameter when using Eq. (2). These averages of squared errors are known as <em>variance</em>, and the notation is <span class="arithmatex">\(\sigma^2\)</span>. The parameter <span class="arithmatex">\(\sigma\)</span> is called the <em>standard deviation</em>.</p>
+<p>Then, with the variance values of the model <span class="arithmatex">\(\sigma_{m}^2\)</span> and the <em>estimate</em> from the measurement <span class="arithmatex">\(\sigma_{e}^2\)</span>, we obtain the parameter <span class="arithmatex">\(K\)</span> as follows:</p>
+<div class="arithmatex">\[
+K = \frac{\sigma_{m}^2}{\sigma_{m}^2 + \sigma_{e}^2}
+\]</div>
+<p>It is worth clarifying that normally the value of <span class="arithmatex">\(\sigma_{e}^2\)</span> is assumed to be constant, but the value of <span class="arithmatex">\(\sigma_{m}^2\)</span> varies between time steps. This happens because if we now use the value of <span class="arithmatex">\(x_{k+1|k+1}\)</span> to obtain the value of <span class="arithmatex">\(x_{k+2|k+1}\)</span>, the latter is affected by the uncertainty in the calculation of <span class="arithmatex">\(x_{k+1|k+1}\)</span> and by the uncertainty of the motion model. Indeed, the new value of the uncertainty will be:</p>
+<div class="arithmatex">\[
+\sigma_{m,k+1|k+1}^2 = (1 - K) \sigma_{m,k+1|k}^2
+\]</div>
+<p>Once this optimal estimate and its respective variance are calculated, the cycle moves to the next time step. To predict the future state <span class="arithmatex">\(x_{k+2|k+1}\)</span>, we use the kinematic model from Eq. (1) again, starting from <span class="arithmatex">\(x_{k+1|k+1}\)</span>. However, the uncertainty of this new prediction will be different, because moving the robot during a new <span class="arithmatex">\(\Delta t\)</span> introduces new error into the system due to physical factors not perfectly modeled. Therefore, the variance of the model for time <span class="arithmatex">\(k+2\)</span> propagates as follows:</p>
+<div class="arithmatex">\[
+\sigma_{m, k+2|k+1}^2 = \sigma_{m,k+1|k+1}^2 + \sigma_{Q}^2
+\]</div>
+<p>where <span class="arithmatex">\(\sigma_{Q}^2\)</span> represents the process noise variance, that is, the net amount of uncertainty that the intrinsic dynamics of the system add in each integration step.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": [], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.79ae519e.min.js"></script>
+      
+        <script src="../javascripts/mathjax.js"></script>
+      
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>
